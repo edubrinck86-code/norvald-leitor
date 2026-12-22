@@ -23,11 +23,11 @@ fechar() { kill "$PID" 2>/dev/null; wait "$PID" 2>/dev/null; sleep 1; }
 no_log() { grep -q -- "$1" "$LOG" || falha "não apareceu no registro: $1"; }
 ultimo() { grep -- "$1" "$LOG" | tail -1; }
 
-# motor de mentira: só a lista de trabalhos
-mkdir -p "$SAIDA/motor"
-printf '[{"nome":"obra","raiz":"%s"}]' "$A" > "$SAIDA/motor/trabalhos"
-python3 -m http.server "$PORTA" --bind 127.0.0.1 --directory "$SAIDA/motor" >/dev/null 2>&1 & MOTOR=$!
+python3 "$(dirname "$0")/motor_de_mentira.py" "$PORTA" "$A" & MOTOR=$!
 trap 'kill $MOTOR 2>/dev/null' EXIT
+sleep 1
+# clique por coordenada só na tela virtual X11 do CI
+clicar() { command -v xdotool >/dev/null && [ -z "${WAYLAND_DISPLAY:-}" ] && xdotool mousemove "$1" "$2" click 1; sleep "${3:-2}"; }
 
 abrir "$A/texto.pdf"
 foto 02-documento-lateral
@@ -85,6 +85,18 @@ else
   fechar
 fi
 
+# ligações do motor e arquivo movido (depois do estado, para não mexer nele)
+abrir "$A/texto.pdf"
+no_log "ligacoes: 4"
+clicar 80 201
+foto 19-ligacoes
+clicar 100 285 4
+foto 20-ligacao-aberta
+chamar 'norvald://obra/mudou.pdf#1:1'; sleep 3
+foto 21-arquivo-movido
+grep -q "link: " "$LOG" && falha "erro de link com o motor ligado"
+fechar
+
 abrir "$A/formulario.pdf"
 foto 14-formulario
 fechar
@@ -112,6 +124,5 @@ fechar
 
 grep -E "CRITICAL|WARNING|Segmentation" "$LOG" | sed 's/:[0-9:.]*:/:/' | sort | uniq -c | sort -rn > "$SAIDA/avisos.txt"
 echo "--- avisos do GTK/GLib ---"; head -30 "$SAIDA/avisos.txt"
-rm -rf "$SAIDA/motor"
 echo "falhas: $FALHAS"
 [ "$FALHAS" -eq 0 ]

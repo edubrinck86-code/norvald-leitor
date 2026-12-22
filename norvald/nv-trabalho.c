@@ -12,8 +12,8 @@
                         "Abra o arquivo pelo caminho normal."
 
 /* só dentro da máquina, sem proxy */
-static char *
-pedir_trabalhos (GError **erro)
+char *
+nv_motor_get (const char *alvo_pedido, GError **erro)
 {
 	const char *endereco = g_getenv ("NORVALD_PORTA");
 	g_autoptr(GSocketConnectable) alvo = NULL;
@@ -21,8 +21,8 @@ pedir_trabalhos (GError **erro)
 	g_autoptr(GSocketConnection) con = NULL;
 	g_autoptr(GString) resposta = g_string_new (NULL);
 	g_autoptr(GInetAddress) ip = NULL;
-	const char *pedido = "GET /trabalhos HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n";
-	const char *corpo;
+	g_autofree char *pedido = NULL;
+	const char *corpo, *nome;
 	char bloco[4096];
 	gssize n;
 
@@ -32,9 +32,15 @@ pedir_trabalhos (GError **erro)
 	if (alvo)
 		ip = g_inet_address_new_from_string (g_network_address_get_hostname (G_NETWORK_ADDRESS (alvo)));
 	if (!ip || !g_inet_address_get_is_loopback (ip)) {
-		g_set_error_literal (erro, G_IO_ERROR, G_IO_ERROR_FAILED, MOTOR_DESLIGADO);
+		g_set_error_literal (erro, G_IO_ERROR, G_IO_ERROR_NOT_CONNECTED, MOTOR_DESLIGADO);
 		return NULL;
 	}
+
+	/* o motor só atende Host com a porta (403 sem ela): proteção contra DNS rebinding */
+	nome = g_network_address_get_hostname (G_NETWORK_ADDRESS (alvo));
+	pedido = g_strdup_printf ("GET %s HTTP/1.1\r\nHost: %s%s%s:%u\r\nConnection: close\r\n\r\n",
+	                          alvo_pedido, strchr (nome, ':') ? "[" : "", nome, strchr (nome, ':') ? "]" : "",
+	                          g_network_address_get_port (G_NETWORK_ADDRESS (alvo)));
 
 	g_socket_client_set_enable_proxy (cliente, FALSE);
 	g_socket_client_set_timeout (cliente, 3);
@@ -42,7 +48,7 @@ pedir_trabalhos (GError **erro)
 	if (!con ||
 	    !g_output_stream_write_all (g_io_stream_get_output_stream (G_IO_STREAM (con)),
 	                                pedido, strlen (pedido), NULL, NULL, NULL)) {
-		g_set_error_literal (erro, G_IO_ERROR, G_IO_ERROR_FAILED, MOTOR_DESLIGADO);
+		g_set_error_literal (erro, G_IO_ERROR, G_IO_ERROR_NOT_CONNECTED, MOTOR_DESLIGADO);
 		return NULL;
 	}
 	while ((n = g_input_stream_read (g_io_stream_get_input_stream (G_IO_STREAM (con)),
@@ -53,7 +59,8 @@ pedir_trabalhos (GError **erro)
 	}
 
 	corpo = strstr (resposta->str, "\r\n\r\n");
-	if (n < 0 || resposta->len > RESPOSTA_MAX || !corpo || resposta->len < 12 || !g_str_has_prefix (resposta->str, "HTTP/1.") || !g_str_has_prefix (resposta->str + 8, " 200")) {
+	if (n < 0 || resposta->len > RESPOSTA_MAX || !corpo || resposta->len < 12 ||
+	    !g_str_has_prefix (resposta->str, "HTTP/1.") || !g_str_has_prefix (resposta->str + 8, " 200")) {
 		g_set_error_literal (erro, G_IO_ERROR, G_IO_ERROR_FAILED, "O motor respondeu algo que o Leitor não entende.");
 		return NULL;
 	}
@@ -63,7 +70,7 @@ pedir_trabalhos (GError **erro)
 char *
 nv_trabalho_raiz (const char *trabalho, GError **erro)
 {
-	g_autofree char *corpo = pedir_trabalhos (erro);
+	g_autofree char *corpo = nv_motor_get ("/trabalhos", erro);
 	g_autoptr(JsonParser) json = json_parser_new ();
 	JsonNode *raiz;
 	JsonArray *lista;

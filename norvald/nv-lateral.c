@@ -29,6 +29,7 @@ static const struct {
 	{ "links",       "Sumário" },
 	{ "annotations", "Anotações" },
 	{ "bookmarks",   "Marcadores" },
+	{ "ligacoes",    "Ligações" },
 	{ "attachments", "Anexos" },
 	{ "layers",      "Camadas" },
 };

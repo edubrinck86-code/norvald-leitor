@@ -19,7 +19,7 @@ add_project_arguments('-DHAVE_CONFIG_H', '-DEVINCE_COMPILATION', '-Wno-deprecate
 
 # a lógica nossa que não depende de janela: é o que os testes cobrem
 nucleo = static_library('nucleo',
-  'norvald/nv-argumentos.c', 'norvald/nv-guarda.c', 'norvald/nv-trabalho.c', 'norvald/nv-trecho.c',
+  'norvald/nv-argumentos.c', 'norvald/nv-guarda.c', 'norvald/nv-ligacoes.c', 'norvald/nv-trabalho.c', 'norvald/nv-trecho.c',
   'norvald/nv-uri.c',
   dependencies: [glib_dep, gio_dep, json_dep])
 nucleo_dep = declare_dependency(link_with: nucleo, include_directories: 'norvald', dependencies: [glib_dep, gio_dep])

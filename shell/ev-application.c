@@ -37,6 +37,7 @@
 #include "ev-stock-icons.h"
 #include "nv-argumentos.h"
 #include "nv-trabalho.h"
+#include "nv-ligacoes.h"
 
 struct _EvApplication {
 	GtkApplication base_instance;
@@ -241,22 +242,58 @@ ev_application_show_error (EvApplication *application,
 	ev_application_present (EV_WINDOW (windows->data), GDK_CURRENT_TIME);
 }
 
-/* norvald:// -> arquivo: a pasta vem do motor e o caminho não pode sair dela */
+/* norvald:// -> arquivo: a pasta vem do motor e o caminho não pode sair dela. Se o arquivo não está mais lá, o
+ * motor é perguntado onde ele está; "page" vem preenchido só nesse caso. */
 static char *
 ev_application_resolve_link (const NvUri *link,
+			     int         *page,
 			     gboolean    *changed,
 			     GError     **error)
 {
 	g_autofree char *root = nv_trabalho_raiz (link->trabalho, error);
 	g_autofree char *path = NULL;
+	g_autoptr(GError) missing = NULL;
 
+	*page = 0;
 	if (!root)
 		return NULL;
-	path = nv_trabalho_arquivo (root, link->caminho, error);
-	if (!path)
+	path = nv_trabalho_arquivo (root, link->caminho, &missing);
+	if (!path && g_error_matches (missing, G_IO_ERROR, G_IO_ERROR_NOT_FOUND))
+		path = nv_motor_procurar (link->texto, root, page);
+	if (!path) {
+		g_propagate_error (error, g_steal_pointer (&missing));
 		return NULL;
+	}
 	*changed = link->versao && !nv_trabalho_versao_confere (path, link->versao);
 	return g_filename_to_uri (path, NULL, error);
+}
+
+/* clique no painel Ligações */
+void
+ev_application_open_link (EvApplication *application,
+			  const char    *text,
+			  GdkScreen     *screen,
+			  guint32        timestamp)
+{
+	g_autoptr(GError) error = NULL;
+	g_autoptr(NvUri) link = nv_uri_ler (text, &error);
+	g_autofree char *uri = NULL;
+	EvLinkDest *dest = NULL;
+	gboolean changed = FALSE;
+	int moved = 0, page;
+
+	if (link)
+		uri = ev_application_resolve_link (link, &moved, &changed, &error);
+	if (!uri) {
+		ev_application_show_error (application, error->message);
+		return;
+	}
+	page = moved > 0 ? moved : link->pagina;
+	if (page > 0)
+		dest = ev_link_dest_new_page (page - 1);
+	ev_application_open (application, uri, screen, dest, 0, page > 0 ? NULL : link->trecho,
+			     page, link->trecho, changed, timestamp);
+	g_clear_object (&dest);
 }
 
 static int
@@ -312,12 +349,16 @@ ev_application_command_line (GApplication            *gapplication,
 		if (target->link) {
 			g_autoptr(GError) link_error = NULL;
 
-			resolved = ev_application_resolve_link (target->link, &changed, &link_error);
+			int moved = 0;
+
+			resolved = ev_application_resolve_link (target->link, &moved, &changed, &link_error);
 			if (!resolved) {
 				ev_application_show_error (application, link_error->message);
 				continue;
 			}
 			uri = resolved;
+			if (moved > 0)
+				target->pagina = moved;
 		}
 
 		if (target->rotulo)

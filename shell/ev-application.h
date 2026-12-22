@@ -72,4 +72,8 @@ void              ev_application_new_window          (EvApplication *application
                                                       GdkScreen     *screen,
                                                       guint32        timestamp);
 
+void              ev_application_open_link           (EvApplication *application,
+                                                      const char    *link,
+                                                      GdkScreen     *screen,
+                                                      guint32        timestamp);
 G_END_DECLS

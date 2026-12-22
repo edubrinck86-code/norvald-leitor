@@ -8,6 +8,7 @@ G_BEGIN_DECLS
  *   norvald://<trabalho>/<caminho no trabalho>#<página>:<ordem>?v=<versão>&t=<trecho>
  * ?v e t vêm DEPOIS do #: um parser genérico de URI poria tudo no fragmento, por isso este é feito à mão. */
 typedef struct {
+	char *texto;     /* o link como veio (vai para o motor procurar arquivo movido) */
 	char *trabalho;  /* nome, não pasta */
 	char *caminho;   /* relativo ao trabalho */
 	int   pagina;    /* física, base 1; 0 = documento sem página */

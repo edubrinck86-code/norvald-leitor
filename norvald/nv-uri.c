@@ -124,6 +124,7 @@ nv_uri_ler (const char *texto, GError **erro)
 		}
 	}
 
+	uri->texto = g_strdup (texto);
 	return uri;
 }
 
@@ -132,6 +133,7 @@ nv_uri_liberar (NvUri *uri)
 {
 	if (!uri)
 		return;
+	g_free (uri->texto);
 	g_free (uri->trabalho);
 	g_free (uri->caminho);
 	g_free (uri->versao);

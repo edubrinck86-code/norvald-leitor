@@ -155,7 +155,6 @@ typedef struct {
 	GtkWidget *find_sidebar;
 
 	NvCitacao *citacao;
-	GtkWidget *motor_painel;
 	GtkWidget *sidebar_attachments;
 	GtkWidget *sidebar_layers;
 	GtkWidget *sidebar_annots;
@@ -2532,7 +2531,6 @@ ev_window_cite (EvWindow    *ev_window,
 	if (priv->document && gtk_widget_get_visible (priv->find_sidebar))
 		ev_window_close_find_bar (ev_window);
 	nv_citacao_pedir (priv->citacao, physical_page, text, changed);
-	nv_motor_consultar (priv->motor_painel, priv->uri, physical_page);
 }
 
 void
@@ -7585,6 +7583,12 @@ ev_window_init (EvWindow *ev_window)
 			      BOOKMARKS_SIDEBAR_ID, _("Bookmarks"),
 			      BOOKMARKS_SIDEBAR_ICON);
 
+	/* ligações do motor: escondida até haver o que mostrar */
+	ev_sidebar_add_page (EV_SIDEBAR (priv->sidebar),
+			     nv_motor_painel_novo (),
+			     "ligacoes", "Ligações",
+			     "insert-link-symbolic");
+
 	sidebar_widget = ev_sidebar_attachments_new ();
 	priv->sidebar_attachments = sidebar_widget;
 	g_signal_connect_object (sidebar_widget,
@@ -7648,8 +7652,6 @@ ev_window_init (EvWindow *ev_window)
 	ev_view_set_model (EV_VIEW (priv->view), priv->model);
 
 	priv->citacao = nv_citacao_nova (priv->model, EV_VIEW (priv->view), GTK_OVERLAY (overlay));
-	priv->motor_painel = nv_motor_painel_novo ();
-	gtk_overlay_add_overlay (GTK_OVERLAY (overlay), priv->motor_painel);
 
 	priv->password_view_cancelled = FALSE;
 	priv->password_view = ev_password_view_new (GTK_WINDOW (ev_window));
