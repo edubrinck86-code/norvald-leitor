@@ -108,8 +108,7 @@ ev_toolbar_init (EvToolbar *ev_toolbar)
 
 	barra = hdy_header_bar_new ();
 	priv->header_bar = HDY_HEADER_BAR (barra);
-	/* fechar, minimizar e maximizar à esquerda, como no resto do Norvald */
-	hdy_header_bar_set_decoration_layout (priv->header_bar, "close,minimize,maximize:");
+	/* os botões da janela seguem o sistema (button-layout): um lugar só para mudar em todo app */
 	gtk_style_context_add_class (gtk_widget_get_style_context (barra), "nv-barra");
 	gtk_container_add (GTK_CONTAINER (ev_toolbar), barra);
 	gtk_widget_show (barra);
