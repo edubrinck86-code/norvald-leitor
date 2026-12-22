@@ -61,7 +61,9 @@ abrir "$A/ficha.pdf"
 foto u2-formulario
 read -r X Y < <(python3 "$AQUI/conferir_pdf.py" campo "$S/u2-formulario.png")
 clicar "${X:-0}" "${Y:-0}"
-tecla ctrl+a
+# sem Ctrl+A aqui: apagar o valor antigo letra por letra
+sleep 1
+xdotool key End; xdotool key --repeat 30 --delay 30 BackSpace; sleep .5
 digitar "Mapa das mares"
 tecla Tab
 salvar_como "$A/preenchido.pdf" u3-salvar
@@ -111,8 +113,10 @@ abrir "$A/texto.pdf"
 rm -f "$HOME"/*.pdf "$HOME"/Documents/*.pdf "$PWD"/output.pdf
 tecla ctrl+p
 sleep 3
+# o destino "Imprimir para arquivo" vem sem seleção
+clicar 322 210
 foto u9-imprimir
-tecla Return
+clicar 931 610
 sleep 8
 SAIU=$(find "$HOME" "$PWD" -maxdepth 2 -name 'output.pdf' -newer "$A/texto.pdf" 2>/dev/null | head -1)
 confere "impressão para PDF gera as 5 páginas" pdf paginas "${SAIU:-/nada}" 5
