@@ -2,7 +2,9 @@
 # Norvald Leitor, 21/12/2026. Derivado de /etc/apparmor.d/usr.bin.evince do Debian 13 (pacote evince 48.1).
 # Mudou: rede só o TCP até o motor, sem spawn de si mesmo, sem gvfs-metadata; memória própria em ~/.local/state.
 #
-# Instalar:  sudo cp usr.bin.norvald-leitor /etc/apparmor.d/ && sudo apparmor_parser -r /etc/apparmor.d/usr.bin.norvald-leitor
+# Instalar (desta pasta):
+#   sudo cp abstractions/norvald-leitor /etc/apparmor.d/abstractions/
+#   sudo cp usr.bin.norvald-leitor /etc/apparmor.d/ && sudo apparmor_parser -r /etc/apparmor.d/usr.bin.norvald-leitor
 # Como no Evince, a confinação não é completa (D-Bus da sessão aberto); é uma barreira a mais contra PDF hostil.
 
 include <tunables/global>
@@ -12,7 +14,7 @@ include <tunables/global>
   include <abstractions/bash>
   include <abstractions/cups-client>
   include <abstractions/dbus-accessibility>
-  include <abstractions/evince>
+  include <abstractions/norvald-leitor>
   include <abstractions/ibus>
   include <abstractions/nameservice>
   include <abstractions/wayland>

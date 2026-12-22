@@ -103,6 +103,8 @@ install_data('data/norvald-leitor.desktop', install_dir: get_option('datadir') /
 install_data('data/norvald-leitor.svg', install_dir: get_option('datadir') / 'icons/hicolor/scalable/apps')
 install_data('data/org.norvald.Leitor.gschema.xml', install_dir: get_option('datadir') / 'glib-2.0/schemas')
 install_data('dist/apparmor/usr.bin.norvald-leitor', install_dir: get_option('datadir') / 'norvald-leitor/apparmor')
+install_data('dist/apparmor/abstractions/norvald-leitor',
+  install_dir: get_option('datadir') / 'norvald-leitor/apparmor/abstractions')
 # para rodar sem instalar (testes, telas): GSETTINGS_SCHEMA_DIR=<build>/data
 subdir('data')
 gnome.post_install(glib_compile_schemas: true, gtk_update_icon_cache: true, update_desktop_database: true)

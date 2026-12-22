@@ -39,7 +39,7 @@ jobs:
         run: |
           DESTDIR="$PWD/instalado" meson install -C build --no-rebuild
           desktop-file-validate instalado/usr/share/applications/norvald-leitor.desktop
-          apparmor_parser -QK dist/apparmor/usr.bin.norvald-leitor
+          apparmor_parser -QK -I dist/apparmor dist/apparmor/usr.bin.norvald-leitor
           ldd build/norvald-leitor | grep 'not found' && exit 1 || true
           tar -C instalado -czf norvald-leitor.tar.gz usr
       - uses: actions/upload-artifact@v4
