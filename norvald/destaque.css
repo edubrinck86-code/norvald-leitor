@@ -3,3 +3,6 @@
 evview:selected { background-color: @accent_bg_color; }
 evview.find-results:selected { background-color: alpha(@accent_bg_color, 0.38); }
 evview.find-results:active { background-color: alpha(@accent_bg_color, 0.62); }
+
+/* campos de formulário e notas sobre a página: opacos, senão o valor antigo desenhado no PDF aparece por baixo */
+evview entry, evview textview, evview textview text { background-color: white; color: black; caret-color: black; }
