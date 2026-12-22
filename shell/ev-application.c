@@ -302,7 +302,7 @@ ev_application_command_line (GApplication            *gapplication,
 
 	for (guint i = 0; i < request->alvos->len; i++) {
 		NvAlvo *target = g_ptr_array_index (request->alvos, i);
-		g_autoptr(EvLinkDest) dest = NULL;
+		EvLinkDest *dest = NULL;
 		int cited_page = 0;
 		const char *search = NULL;
 		g_autofree char *resolved = NULL;
@@ -335,6 +335,7 @@ ev_application_command_line (GApplication            *gapplication,
 
 		ev_application_open (application, uri, screen, dest, mode, search,
 				     cited_page, target->trecho, changed, GDK_CURRENT_TIME);
+		g_clear_object (&dest);
 	}
 
 	return 0;
