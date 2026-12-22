@@ -51,6 +51,7 @@ jobs:
             build/data/gschemas.compiled
           retention-days: 7
       - name: Telas
+        timeout-minutes: 8
         run: |
           meson install -C build --no-rebuild
           glib-compile-schemas /usr/share/glib-2.0/schemas

@@ -166,9 +166,21 @@ pagina_iface_init (EvSidebarPageInterface *iface)
 	iface->get_label = nome_da_pagina;
 }
 
+/* a interface da lateral exige "main-widget" (é quem recebe o foco) */
+static void
+ler_propriedade (GObject *objeto, guint id, GValue *valor, GParamSpec *spec)
+{
+	if (id == 1)
+		g_value_set_object (valor, NV_LIGACOES (objeto)->lista);
+	else
+		G_OBJECT_WARN_INVALID_PROPERTY_ID (objeto, id, spec);
+}
+
 static void
 nv_ligacoes_class_init (NvLigacoesClass *klass)
 {
+	G_OBJECT_CLASS (klass)->get_property = ler_propriedade;
+	g_object_class_override_property (G_OBJECT_CLASS (klass), 1, "main-widget");
 }
 
 static void

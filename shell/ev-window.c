@@ -1141,7 +1141,8 @@ ev_window_sidebar_get_current_page_id (EvWindow *ev_window)
 	} else if (current_page == priv->sidebar_bookmarks) {
 		id = BOOKMARKS_SIDEBAR_ID;
 	} else {
-		g_assert_not_reached();
+		/* Norvald: a seção Ligações. Ao reabrir, o id desconhecido cai nas miniaturas. */
+		id = "ligacoes";
 	}
 
 	g_object_unref (current_page);

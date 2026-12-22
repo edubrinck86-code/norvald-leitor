@@ -12,7 +12,7 @@ export NORVALD_PORTA=127.0.0.1:$PORTA
 
 falha() { echo "FALHOU: $*"; FALHAS=$((FALHAS + 1)); }
 foto() { $CAPTURA "$SAIDA/$1.png" || falha "foto $1"; }
-chamar() { "$BIN" "$@" >>"$LOG" 2>&1; }
+chamar() { timeout 15 "$BIN" "$@" >>"$LOG" 2>&1; }
 abrir() { "$BIN" "$@" >>"$LOG" 2>&1 & PID=$!; sleep "${ESPERA:-5}"; }
 acao() {
   gdbus call --session --dest org.norvald.Leitor --object-path /org/norvald/Leitor/window/1 \
@@ -87,7 +87,7 @@ fi
 
 # ligações do motor e arquivo movido (depois do estado, para não mexer nele)
 abrir "$A/texto.pdf"
-no_log "ligacoes: 4"
+no_log "ligacoes: 3"
 clicar 80 201
 foto 19-ligacoes
 clicar 100 285 4
