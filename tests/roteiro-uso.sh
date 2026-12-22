@@ -114,9 +114,9 @@ rm -f "$HOME"/*.pdf "$HOME"/Documents/*.pdf "$PWD"/output.pdf
 tecla ctrl+p
 sleep 3
 # o destino "Imprimir para arquivo" vem sem seleção
-clicar 322 210
+clicar 322 250
 foto u9-imprimir
-clicar 931 610
+clicar 931 650
 sleep 8
 SAIU=$(find "$HOME" "$PWD" -maxdepth 2 -name 'output.pdf' -newer "$A/texto.pdf" 2>/dev/null | head -1)
 confere "impressão para PDF gera as 5 páginas" pdf paginas "${SAIU:-/nada}" 5

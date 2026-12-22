@@ -24,7 +24,9 @@ if modo == "destaque":
     sys.exit(0 if "/Highlight" in tipos else 1)
 if modo == "campo-valor":
     nome, valor = resto
-    sys.exit(0 if (leitor.get_fields() or {}).get(nome, {}).get("/V") == valor else 1)
+    salvo = (leitor.get_fields() or {}).get(nome, {}).get("/V")
+    print(f"campo {nome}: {salvo!r}")
+    sys.exit(0 if salvo == valor else 1)
 if modo == "paginas":
     sys.exit(0 if len(leitor.pages) == int(resto[0]) else 1)
 sys.exit(2)
