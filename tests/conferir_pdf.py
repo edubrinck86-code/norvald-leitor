@@ -7,7 +7,8 @@ if modo == "campo":  # acha na foto o azul claro do primeiro campo de formulári
     from PIL import Image
 
     img = Image.open(arquivo).convert("RGB")
-    azuis = [(x, y) for y in range(img.height) for x in range(img.width)
+    # a partir de x=280: a miniatura na lateral também tem o campo
+    azuis = [(x, y) for y in range(img.height) for x in range(280, img.width)
              if (lambda r, g, b: b > 235 and 190 < r < 225 and 195 < g < 230)(*img.getpixel((x, y)))]
     if not azuis:
         sys.exit(1)

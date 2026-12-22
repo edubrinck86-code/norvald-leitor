@@ -110,7 +110,7 @@ kill $O 2>/dev/null; fechar
 
 # impressão para PDF pelo diálogo (sem CUPS, o único destino é o arquivo)
 abrir "$A/texto.pdf"
-rm -f "$HOME"/*.pdf "$HOME"/Documents/*.pdf "$PWD"/output.pdf
+rm -f "$PWD"/texto.pdf "$PWD"/output.pdf
 tecla ctrl+p
 sleep 3
 # o destino "Imprimir para arquivo" vem sem seleção
@@ -118,7 +118,8 @@ clicar 322 250
 foto u9-imprimir
 clicar 931 650
 sleep 8
-SAIU=$(find "$HOME" "$PWD" -maxdepth 2 -name 'output.pdf' -newer "$A/texto.pdf" 2>/dev/null | head -1)
+# o diálogo sugere o nome do documento, na pasta atual
+SAIU=$(find "$HOME" "$PWD" -maxdepth 1 \( -name texto.pdf -o -name output.pdf \) -newer "$A/texto.pdf" 2>/dev/null | head -1)
 confere "impressão para PDF gera as 5 páginas" pdf paginas "${SAIU:-/nada}" 5
 fechar
 
