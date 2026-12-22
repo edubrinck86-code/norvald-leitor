@@ -7466,8 +7466,6 @@ ev_window_init (EvWindow *ev_window)
 
 	ev_window_init_css ();
 
-	gtk_window_set_default_size (GTK_WINDOW (ev_window), 1180, 820);
-
 	priv->recent_manager = gtk_recent_manager_get_default ();
 
 	priv->toolbar = ev_toolbar_new (ev_window);
@@ -7828,7 +7826,7 @@ ev_window_init (EvWindow *ev_window)
 	g_settings_delay (priv->default_settings);
 	ev_window_setup_default (ev_window);
 
-	gtk_window_set_default_size (GTK_WINDOW (ev_window), 600, 600);
+	gtk_window_set_default_size (GTK_WINDOW (ev_window), 1180, 820);
 
         ev_window_sizing_mode_changed_cb (priv->model, NULL, ev_window);
 	ev_window_update_actions_sensitivity (ev_window);

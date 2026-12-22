@@ -192,12 +192,13 @@ ev_sidebar_add_page (EvSidebar *ev_sidebar, GtkWidget *widget, const gchar *name
 	gtk_box_pack_start (GTK_BOX (caixa), rotulo, TRUE, TRUE, 0);
 	gtk_container_add (GTK_CONTAINER (linha), caixa);
 	g_object_set_data (G_OBJECT (linha), "nv-pagina", widget);
+	/* antes de inserir: a lista ordena na hora da inserção */
+	g_object_set_data (G_OBJECT (linha), "nv-ordem", GINT_TO_POINTER (ordem));
 	gtk_widget_show_all (linha);
 	/* a linha some junto com a seção que o documento não tem */
 	gtk_widget_set_no_show_all (linha, TRUE);
 	g_object_bind_property (widget, "visible", linha, "visible", G_BINDING_SYNC_CREATE);
 	gtk_list_box_insert (GTK_LIST_BOX (priv->lista), linha, -1);
-	g_object_set_data (G_OBJECT (linha), "nv-ordem", GINT_TO_POINTER (ordem));
 }
 
 static int

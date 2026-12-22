@@ -53,7 +53,7 @@ pedir_trabalhos (GError **erro)
 	}
 
 	corpo = strstr (resposta->str, "\r\n\r\n");
-	if (n < 0 || resposta->len > RESPOSTA_MAX || !corpo || !g_str_has_prefix (resposta->str, "HTTP/1.1 200")) {
+	if (n < 0 || resposta->len > RESPOSTA_MAX || !corpo || resposta->len < 12 || !g_str_has_prefix (resposta->str, "HTTP/1.") || !g_str_has_prefix (resposta->str + 8, " 200")) {
 		g_set_error_literal (erro, G_IO_ERROR, G_IO_ERROR_FAILED, "O motor respondeu algo que o Leitor não entende.");
 		return NULL;
 	}

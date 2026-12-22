@@ -79,7 +79,7 @@ else
   grep -q 'gina' "$ESTADO" || falha "estado sem o marcador"
   grep -qi 'astrol\|texto\.pdf' "$ESTADO" && falha "estado guardou nome ou conteúdo do documento"
   # sumário aberto ao reabrir
-  printf '[doc]\nsidebar_page=links\nsidebar_visibility=true\npage=0\n' > "$ESTADO"
+  printf '[doc]\nsidebar_page=links\nsidebar_visibility=1\npage=0\n' > "$ESTADO"
   abrir "$A/texto.pdf"
   foto 13-sumario
   fechar

@@ -51,6 +51,7 @@ def texto():
 
 def formulario():
     c = canvas.Canvas(str(PASTA / "formulario.pdf"), pagesize=A4)
+    c.setTitle("Ficha de emprestimo")
     cabecalho(c, "Ficha de empréstimo", 1)
     f = c.acroForm
     c.setFont("Times-Roman", 12)
@@ -65,6 +66,7 @@ def formulario():
 
 def senha():
     c = canvas.Canvas(str(PASTA / "senha.pdf"), pagesize=A4, encrypt="amostra")
+    c.setTitle("Carta fechada")
     cabecalho(c, "Documento protegido", 1)
     c.save()
 
@@ -76,6 +78,7 @@ def escaneado():
         d.rectangle([110, 160 + i * 28, 110 + 720 - (i % 5) * 60, 170 + i * 28], fill=70)
     img.save(PASTA / "pagina.png")
     c = canvas.Canvas(str(PASTA / "escaneado.pdf"), pagesize=A4)
+    c.setTitle("Folhas digitalizadas")
     for _ in range(2):
         c.drawImage(str(PASTA / "pagina.png"), 0, 0, L, A)
         c.showPage()

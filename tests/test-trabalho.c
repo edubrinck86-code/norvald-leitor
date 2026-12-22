@@ -11,7 +11,7 @@ static gboolean
 atender (GThreadedSocketService *s, GSocketConnection *con, GObject *origem, gpointer dado)
 {
 	char pedido[1024];
-	g_autofree char *r = g_strdup_printf ("HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n%s", resposta_json);
+	g_autofree char *r = g_strdup_printf ("HTTP/1.0 200 OK\r\nConnection: close\r\n\r\n%s", resposta_json);
 
 	g_input_stream_read (g_io_stream_get_input_stream (G_IO_STREAM (con)), pedido, sizeof pedido, NULL, NULL);
 	g_output_stream_write_all (g_io_stream_get_output_stream (G_IO_STREAM (con)), r, strlen (r), NULL, NULL, NULL);

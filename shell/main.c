@@ -96,6 +96,11 @@ main (int argc, char *argv[])
 	g_set_prgname ("norvald-leitor");
 	g_set_application_name ("Leitor");
 
+	/* os ícones da janela precisam da tela: sem isto o GTK reclama em cada chamada */
+	if (!gtk_init_check (&argc, &argv)) {
+		g_printerr ("Leitor: não há tela gráfica\n");
+		return 1;
+	}
 	if (!ev_init ())
 		return 1;
 
