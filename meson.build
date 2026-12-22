@@ -15,6 +15,8 @@ gio_dep = dependency('gio-2.0')
 gio_unix_dep = dependency('gio-unix-2.0')
 json_dep = dependency('json-glib-1.0')
 
+add_project_arguments('-DHAVE_CONFIG_H', '-DEVINCE_COMPILATION', '-Wno-deprecated-declarations', language: 'c')
+
 # a lógica nossa que não depende de janela: é o que os testes cobrem
 nucleo = static_library('nucleo',
   'norvald/nv-argumentos.c', 'norvald/nv-guarda.c', 'norvald/nv-trabalho.c', 'norvald/nv-trecho.c',
@@ -40,8 +42,6 @@ conf.set10('GTKUNIXPRINT_ENABLED', true)
 conf.set('HAVE_HIDPI_SUPPORT', true)
 conf.set('HAVE__NL_MEASUREMENT_MEASUREMENT', true)
 configure_file(output: 'config.h', configuration: conf)
-
-add_project_arguments('-DHAVE_CONFIG_H', '-DEVINCE_COMPILATION', '-Wno-deprecated-declarations', language: 'c')
 
 # os fontes herdados incluem pelos nomes internos ("ev-view.h")
 evince_inc = view_dep.get_variable(pkgconfig: 'includedir') / 'evince' / '3.0'
