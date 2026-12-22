@@ -1,0 +1,5 @@
+/* Norvald Leitor, 21/12/2026. Seleção de texto e achados. Carregado ACIMA do CSS do usuário: a regra do sistema
+ * ".view:not(:selected) { transparent }" apagava justamente o achado ativo, que é o trecho citado. */
+evview:selected { background-color: @accent_bg_color; }
+evview.find-results:selected { background-color: alpha(@accent_bg_color, 0.38); }
+evview.find-results:active { background-color: alpha(@accent_bg_color, 0.62); }

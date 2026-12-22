@@ -64,5 +64,7 @@ jobs:
         if: always()
         with:
           name: telas
-          path: telas
+          path: |
+            telas
+            amostras
           retention-days: 7

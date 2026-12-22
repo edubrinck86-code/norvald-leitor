@@ -7373,6 +7373,7 @@ ev_window_init_css (void)
 			{ "/org/gnome/evince/ui/reserva.css", GTK_STYLE_PROVIDER_PRIORITY_FALLBACK },
 			{ "/org/gnome/evince/ui/evince.css",  GTK_STYLE_PROVIDER_PRIORITY_APPLICATION },
 			{ "/org/gnome/evince/ui/leitor.css",  GTK_STYLE_PROVIDER_PRIORITY_APPLICATION + 1 },
+			{ "/org/gnome/evince/ui/destaque.css", GTK_STYLE_PROVIDER_PRIORITY_USER + 1 },
 		};
 
 		for (guint i = 0; i < G_N_ELEMENTS (sheets); i++) {
