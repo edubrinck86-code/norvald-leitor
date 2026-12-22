@@ -1,0 +1,12 @@
+/* Norvald Leitor, 21/12/2026. Prioridade FALLBACK: só valem se o CSS do sistema não estiver instalado. */
+@define-color accent_bg_color #c8834f;
+@define-color dialog_bg_color #161a18;
+@define-color popover_bg_color #1d2220;
+@define-color nv_tinta #ece3d3;
+@define-color nv_tinta2 #c3b8a6;
+@define-color nv_cartao alpha(#e2d2ba, 0.09);
+@define-color nv_cartao_hover alpha(#e2d2ba, 0.13);
+@define-color nv_linha alpha(#e2d2ba, 0.11);
+@define-color nv_lateral alpha(#e2d2ba, 0.04);
+@define-color nv_flutuante alpha(#1d2220, 0.97);
+@define-color nv_aro alpha(#c8834f, 0.60);

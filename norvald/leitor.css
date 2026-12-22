@@ -1,0 +1,39 @@
+/* Norvald Leitor, 21/12/2026. Só o que é do app. Cores e vidro vêm do CSS do sistema (norvald-cores.css,
+ * gtk3.css e noctalia.css); aqui nenhuma cor de destaque é escrita. */
+
+/* o vidro é uma camada só, o da janela; a área do documento é transparente sobre ele */
+evview, .content-view, .nv-inicio, .nv-inicio viewport { background-color: transparent; }
+evview.document-page { background-color: white; caret-color: black; padding: 0; box-shadow: 0 6px 20px alpha(black, 0.35); }
+evview.document-page.inverted { background-color: black; caret-color: white; }
+
+/* barra única de 44 px */
+.nv-barra { min-height: 44px; padding: 0 6px; border-bottom: 1px solid @nv_linha; }
+.nv-barra button:not(.titlebutton) { min-height: 30px; min-width: 30px; padding: 0 6px; }
+.nv-barra entry { min-height: 30px; padding-top: 0; padding-bottom: 0; }
+.nv-barra .title { font-size: 13px; font-weight: 600; }
+.nv-barra .subtitle { font-size: 11px; }
+.nv-zoom entry { min-width: 0; }
+
+/* lateral no jeito da janela Arquivos */
+.nv-lateral { background-color: @nv_lateral; border-right: 1px solid @nv_linha; }
+.nv-secoes { background-color: transparent; padding: 8px 8px 4px 8px; }
+.nv-secoes row { min-height: 30px; padding: 0 10px; border-radius: 10px; color: @nv_tinta2; }
+.nv-secoes row:hover { background-color: @nv_cartao; }
+.nv-secoes row:selected { background-color: alpha(@accent_bg_color, 0.22); color: @nv_tinta; }
+.nv-lateral treeview.view, .nv-lateral iconview { background-color: transparent; }
+.nv-lateral iconview:selected, .nv-lateral treeview.view:selected { background-color: alpha(@accent_bg_color, 0.30); border-radius: 8px; }
+evsidebarthumbnails.page-thumbnail { background-color: white; border: none; box-shadow: 0 2px 8px alpha(black, 0.35); }
+evsidebarthumbnails.page-thumbnail.inverted { background-color: black; }
+
+/* tela inicial */
+button.nv-cartao { background-color: @nv_cartao; border: none; box-shadow: none; border-radius: 14px; padding: 12px; }
+button.nv-cartao:hover { background-color: @nv_cartao_hover; box-shadow: inset 0 0 0 1px @nv_aro; }
+.nv-miniatura { background-color: alpha(black, 0.18); border-radius: 10px; }
+
+/* aviso discreto da citação e lugar do painel do motor */
+.nv-aviso { background-color: @nv_flutuante; color: @nv_tinta; border: 1px solid @nv_linha; border-radius: 999px; padding: 8px 16px; margin: 16px; }
+.nv-motor { background-color: @nv_flutuante; border-left: 1px solid @nv_linha; padding: 16px; }
+
+#ev-loading-message { background-color: @nv_flutuante; color: @nv_tinta; }
+.password-view, .nv-inicio .title-1 { color: @nv_tinta; }
+.title-1 { font-size: 28px; }

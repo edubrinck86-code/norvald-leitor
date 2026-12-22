@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Norvald Leitor, 21/12/2026. Os caminhos seguem com /org/gnome/evince porque são internos aos .c herdados. -->
+<gresources>
+  <gresource prefix="/org/gnome/evince">
+    <file alias="gtk/help-overlay.ui" preprocess="xml-stripblanks">help-overlay.ui</file>
+    <file alias="gtk/menus.ui" compressed="true" preprocess="xml-stripblanks">evince-menus.ui</file>
+    <file alias="ui/evince.css" compressed="true">evince.css</file>
+    <file alias="ui/leitor.css">leitor.css</file>
+    <file alias="ui/reserva.css">reserva.css</file>
+    <file alias="ui/nv-menu.ui" compressed="true" preprocess="xml-stripblanks">nv-menu.ui</file>
+    <file alias="ui/message-area.ui" compressed="true" preprocess="xml-stripblanks">evince-message-area.ui</file>
+    <file alias="ui/password-view.ui" compressed="true" preprocess="xml-stripblanks">evince-password-view.ui</file>
+    <file alias="ui/progress-message-area.ui" compressed="true" preprocess="xml-stripblanks">evince-progress-message-area.ui</file>
+    <file alias="ui/properties-fonts.ui" compressed="true" preprocess="xml-stripblanks">evince-properties-fonts.ui</file>
+    <file alias="ui/sidebar-annotations.ui" compressed="true" preprocess="xml-stripblanks">evince-sidebar-annotations.ui</file>
+    <file alias="ui/sidebar-bookmarks.ui" compressed="true" preprocess="xml-stripblanks">evince-sidebar-bookmarks.ui</file>
+    <file alias="ui/zoom-action.ui" compressed="true" preprocess="xml-stripblanks">evince-zoom-action.ui</file>
+  </gresource>
+</gresources>

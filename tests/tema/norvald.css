@@ -1,0 +1,60 @@
+@import url("norvald-cores.css");
+window, dialog, menu, popover, tooltip { font-family: "IBM Plex Sans"; font-size: 13px; }
+.title-1, .title-2, .large-title { font-family: "Libre Caslon Text"; font-weight: normal; }
+.subtitle, .dim-label { color: @nv_tinta2; opacity: 1; }
+window.background, dialog.background { background-color: @nv_vidro; color: @nv_tinta; }
+window.background.popup, window.background.menu, window.background.tooltip { background-color: transparent; }
+decoration, window.csd decoration { border-radius: 22px; box-shadow: 0 0 0 1px @nv_linha; margin: 8px; }
+window.maximized decoration, window.fullscreen decoration, window.tiled decoration { border-radius: 0; box-shadow: none; margin: 0; }
+window.csd.popup decoration, window.csd.menu decoration, window.csd.tooltip decoration { border-radius: 10px; }
+stack, scrolledwindow, viewport, paned, notebook > stack,
+.view:not(:selected), iconview:not(:selected), treeview.view:not(:selected):not(.progressbar):not(.trough),
+textview text, list, placessidebar, stacksidebar { background-color: transparent; }
+headerbar, .titlebar:not(box):not(paned) { background: transparent; border-color: @nv_linha; box-shadow: inset 0 1px @nv_aro; min-height: 44px; }
+.titlebar headerbar { background: transparent; }
+window.csd > headerbar.titlebar { border-radius: 22px 22px 0 0; }
+window.csd.background { border-radius: 22px; }
+window.maximized > headerbar.titlebar, window.tiled > headerbar.titlebar, window.maximized.background, window.tiled.background { border-radius: 0; }
+.csd:not(.unified) > .titlebar { background-color: @nv_vidro; border-radius: 22px 22px 0 0; }
+window.csd.background:not(.unified) { border-radius: 0 0 22px 22px; }
+window.csd.maximized:not(.unified) > .titlebar, window.csd.tiled:not(.unified) > .titlebar, window.csd.maximized.background, window.csd.tiled.background { border-radius: 0; }
+headerbar .title { font-size: 13px; font-weight: 600; }
+actionbar > revealer > box, toolbar { background: transparent; border-color: @nv_linha; box-shadow: none; }
+button.titlebutton { min-width: 30px; min-height: 26px; padding: 0; margin: 0 1px; border: none; border-radius: 7px; background: transparent; box-shadow: none; color: alpha(@nv_papel, 0.62); }
+button.titlebutton:hover { background: @nv_cartao_hover; color: alpha(@nv_papel, 0.92); }
+button.titlebutton.close:hover { background: alpha(@nv_vinho, 0.55); }
+button { border-radius: 10px; }
+button.circular { border-radius: 999px; }
+button.text-button:not(.flat):not(.titlebutton):not(.suggested-action):not(.destructive-action) { background-color: @nv_cartao; }
+button:not(.titlebutton):not(.suggested-action):not(.destructive-action):hover { background-color: @nv_cartao_hover; }
+button.suggested-action { background-color: @accent_bg_color; color: @accent_fg_color; }
+.linked:not(.vertical) > button:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.linked:not(.vertical) > button:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+entry { border-radius: 10px; background-color: @nv_cartao; min-height: 32px; }
+entry:focus { box-shadow: inset 0 0 0 2px @nv_aro; }
+switch { border-radius: 999px; background-color: @nv_linha_forte; }
+switch:checked { background-color: @accent_bg_color; }
+switch slider { border-radius: 999px; background-color: @nv_tinta; }
+switch:checked slider { background-color: @accent_fg_color; }
+row { border-radius: 10px; }
+row.activatable:hover { background-color: @nv_cartao; }
+row:selected, row.activatable:selected:hover { background-color: alpha(@accent_bg_color, 0.22); color: @nv_tinta; }
+treeview.view:selected, iconview:selected { background-color: alpha(@accent_bg_color, 0.22); color: @nv_tinta; }
+treeview.view header button { background: transparent; border-color: @nv_linha; border-radius: 0; }
+list.content, list.frame, .card { background-color: @nv_cartao; border-radius: 14px; border: none; }
+frame > border { border-color: @nv_linha; border-radius: 14px; }
+.sidebar:not(window), placessidebar, stacksidebar { background-color: @nv_lateral; border-color: @nv_linha; }
+menu, .menu, .context-menu, popover.background, tooltip.background { background-color: @nv_flutuante; border: 1px solid @nv_linha; box-shadow: none; }
+menu, .menu, .context-menu, popover.background { border-radius: 14px; padding: 4px; }
+menu menuitem, popover modelbutton { border-radius: 10px; min-height: 30px; }
+menu menuitem:hover, popover modelbutton:hover { background-color: @nv_cartao_hover; }
+tooltip.background { border-radius: 10px; }
+notebook, notebook > header { background-color: transparent; border-color: @nv_linha; }
+notebook > header tab { border-radius: 10px 10px 0 0; }
+notebook > header tab:checked { background-color: @nv_cartao; box-shadow: inset 0 -2px @nv_aro; }
+scrollbar, scrollbar trough { background: transparent; border: none; box-shadow: none; }
+scrollbar slider { min-width: 3px; min-height: 3px; margin: 2px; border: none; border-radius: 3px; background-color: @nv_linha_forte; }
+scrollbar.vertical slider { min-height: 40px; }
+scrollbar.horizontal slider { min-width: 40px; }
+scrollbar slider:hover { background-color: alpha(@nv_papel, 0.40); }
+separator { background-color: @nv_linha; }

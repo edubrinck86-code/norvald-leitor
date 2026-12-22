@@ -1,0 +1,7 @@
+build/
+*.pdf
+*.png
+!data/*.png
+casa/
+telas/
+*.tar.gz
