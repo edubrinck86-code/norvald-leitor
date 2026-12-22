@@ -6,7 +6,7 @@
     <file alias="gtk/menus.ui" compressed="true" preprocess="xml-stripblanks">evince-menus.ui</file>
     <file alias="ui/evince.css" compressed="true">evince.css</file>
     <file alias="ui/leitor.css">leitor.css</file>
-    <file alias="ui/leitor.css">destaque.css</file>
+    <file alias="ui/destaque.css">destaque.css</file>
     <file alias="ui/reserva.css">reserva.css</file>
     <file alias="ui/nv-menu.ui" compressed="true" preprocess="xml-stripblanks">nv-menu.ui</file>
     <file alias="ui/message-area.ui" compressed="true" preprocess="xml-stripblanks">evince-message-area.ui</file>
