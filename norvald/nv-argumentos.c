@@ -105,13 +105,13 @@ nv_argumentos_ler (const char * const *argv, const char *cwd, GError **erro)
 	int pagina = 0;
 	GOptionEntry opcoes[] = {
 		{ "new-window", 'o', 0, G_OPTION_ARG_NONE, &pedido->nova_janela, "Abre uma janela nova", NULL },
-		{ "page-label", 'p', 0, G_OPTION_ARG_STRING, &rotulo, "Rótulo impresso da página (iv, 12)", "RÓTULO" },
+		{ "page-label", 'p', 0, G_OPTION_ARG_FILENAME, &rotulo, "Rótulo impresso da página (iv, 12)", "RÓTULO" },
 		{ "page-index", 'i', 0, G_OPTION_ARG_INT, &pagina, "Página física, a partir de 1", "N" },
-		{ "named-dest", 'n', 0, G_OPTION_ARG_STRING, &destino, "Destino nomeado", "DESTINO" },
+		{ "named-dest", 'n', 0, G_OPTION_ARG_FILENAME, &destino, "Destino nomeado", "DESTINO" },
 		{ "fullscreen", 'f', 0, G_OPTION_ARG_NONE, &pedido->tela_cheia, "Tela cheia", NULL },
 		{ "presentation", 's', 0, G_OPTION_ARG_NONE, &pedido->apresentacao, "Apresentação", NULL },
 		{ "preview", 'w', 0, G_OPTION_ARG_NONE, &pedido->previa, "Pré-visualização de impressão", NULL },
-		{ "find", 'l', 0, G_OPTION_ARG_STRING, &trecho, "Trecho a destacar", "TRECHO" },
+		{ "find", 'l', 0, G_OPTION_ARG_FILENAME, &trecho, "Trecho a destacar", "TRECHO" },
 		{ "unlink-tempfile", 'u', G_OPTION_FLAG_HIDDEN, G_OPTION_ARG_NONE, &pedido->apagar_temp, NULL, NULL },
 		{ "print-settings", 't', G_OPTION_FLAG_HIDDEN, G_OPTION_ARG_FILENAME, &pedido->config_impressao, NULL, NULL },
 		{ "version", 0, 0, G_OPTION_ARG_NONE, &pedido->versao, "Mostra a versão", NULL },
@@ -122,6 +122,13 @@ nv_argumentos_ler (const char * const *argv, const char *cwd, GError **erro)
 	g_option_context_add_main_entries (contexto, opcoes, NULL);
 	if (!g_option_context_parse_strv (contexto, &copia, erro))
 		return NULL;
+
+	/* lidos como bytes crus: a conversão de locale do GOption recusa acentos quando o locale é "C" */
+	if ((rotulo && !g_utf8_validate (rotulo, -1, NULL)) || (destino && !g_utf8_validate (destino, -1, NULL)) ||
+	    (trecho && !g_utf8_validate (trecho, -1, NULL))) {
+		g_set_error_literal (erro, G_OPTION_ERROR, G_OPTION_ERROR_BAD_VALUE, "Argumento fora de UTF-8");
+		return NULL;
+	}
 
 	pedido->alvos = g_ptr_array_new_with_free_func (alvo_liberar);
 	for (int i = 0; arquivos && arquivos[i]; i++) {
