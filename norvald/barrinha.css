@@ -1,0 +1,21 @@
+/* barrinha sobre o texto selecionado: a mesma do Editor e da Biblioteca (desenho de 24/12/2026).
+ * Vem depois do CSS do sistema: o fundo é cheio (o texto da página passava por trás) e o aro é cobre inteiro. */
+popover.nv-barrinha.background { background-color: @popover_bg_color; color: @nv_tinta; border: 1px solid #c8834f; border-radius: 14px; padding: 4px; }
+popover.nv-barrinha button { min-height: 32px; min-width: 18px; padding: 0 8px; border-radius: 10px; border: none; box-shadow: none; background: none; color: @nv_tinta2; }
+popover.nv-barrinha button:hover { background-color: @nv_cartao; color: @nv_tinta; }
+popover.nv-barrinha button.nv-cor { padding: 0 6px; }
+popover.nv-barrinha button.nv-cor:hover .nv-amostra { box-shadow: 0 0 0 2px @nv_linha_forte; }
+popover.nv-barrinha .nv-amostra { border-radius: 2px; }
+popover.nv-barrinha .nv-cobre { background-color: rgb(200, 131, 79); }
+popover.nv-barrinha .nv-musgo { background-color: rgb(104, 146, 104); }
+popover.nv-barrinha .nv-ambar { background-color: rgb(226, 178, 64); }
+popover.nv-barrinha .nv-vinho { background-color: rgb(172, 82, 92); }
+popover.nv-barrinha separator { margin: 6px 4px; background-color: @nv_linha; }
+popover.nv-barrinha button.nv-onde { color: mix(#c8834f, @nv_tinta, 0.3); }
+popover.nv-barrinha .nv-baixo { border: none; border-top: 1px solid @nv_linha; margin-top: 4px; padding-top: 4px; background: none; }
+popover.nv-barrinha .nv-baixo button { min-height: 28px; padding: 0 8px; }
+popover.nv-barrinha .nv-nome { font-family: "Libre Caslon Text", serif; font-size: 14px; }
+popover.nv-barrinha .nv-dado, popover.nv-barrinha .nv-detalhe { color: @nv_tinta3; font-size: 12px; }
+popover.nv-barrinha .nv-baixo box > label { padding: 4px 8px; }
+popover.nv-barrinha .nv-baixo button label { padding: 0; }
+popover.nv-barrinha entry { min-height: 28px; padding: 0 8px; border: none; border-radius: 0; background: none; box-shadow: none; outline: none; }

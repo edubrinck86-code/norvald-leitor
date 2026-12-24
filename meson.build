@@ -84,17 +84,21 @@ fontes = files(
   'shell/ev-zoom-action.c',
   'shell/main.c',
   'norvald/nv-barra.c',
+  'norvald/nv-barrinha.c',
   'norvald/nv-citacao.c',
+  'norvald/nv-gravar.c',
   'norvald/nv-inicio.c',
   'norvald/nv-lateral.c',
+  'norvald/nv-lugares.c',
   'norvald/nv-motor.c',
+  'norvald/nv-traco.c',
 )
 
 executable('norvald-leitor',
   fontes, recursos,
   include_directories: [include_directories('.', 'shell', 'libmisc', 'properties', 'norvald',
     'cut-n-paste/gimpcellrenderertoggle'), cabecalhos],
-  dependencies: [nucleo_dep, gtk_dep, view_dep, document_dep, gio_unix_dep,
+  dependencies: [nucleo_dep, json_dep, gtk_dep, view_dep, document_dep, gio_unix_dep,
     dependency('gtk+-unix-print-3.0'), dependency('libhandy-1', version: '>= 1.5'),
     dependency('libsecret-1'), cc.find_library('m')],
   install: true)
