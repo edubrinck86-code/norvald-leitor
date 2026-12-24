@@ -89,6 +89,8 @@
 #include "ev-annotation-properties-dialog.h"
 #include "ev-zoom-action.h"
 #include "ev-toolbar.h"
+#include "nv-barrinha.h"
+#include "nv-gravar.h"
 #include "nv-citacao.h"
 #include "nv-motor.h"
 #include "ev-bookmarks.h"
@@ -155,6 +157,9 @@ typedef struct {
 	GtkWidget *find_sidebar;
 
 	NvCitacao *citacao;
+	NvBarrinha *barrinha;
+	guint grifo_a_gravar;
+	gboolean grifo_recusado;
 	GtkWidget *sidebar_attachments;
 	GtkWidget *sidebar_layers;
 	GtkWidget *sidebar_annots;
@@ -1774,6 +1779,67 @@ ev_window_file_changed (EvWindow *ev_window,
 	if (priv->settings &&
 	    g_settings_get_boolean (priv->settings, GS_AUTO_RELOAD))
 		ev_window_reload_document (ev_window, NULL);
+}
+
+/* 24/12/2026: grifo que esperava "Salvar como" se perdia. Agora ele entra no próprio PDF quando a pessoa sai da janela, fecha
+ * ou para de grifar; não a cada grifo, porque o motor relê o documento inteiro a cada gravação. */
+static gboolean
+ev_window_gravar_grifos (EvWindow *ev_window)
+{
+	EvWindowPrivate *priv = GET_PRIVATE (ev_window);
+	g_autoptr(GError) erro = NULL;
+
+	g_clear_handle_id (&priv->grifo_a_gravar, g_source_remove);
+	if (!priv->document || !EV_IS_DOCUMENT_ANNOTATIONS (priv->document) || priv->grifo_recusado ||
+	    !ev_document_annotations_document_is_modified (EV_DOCUMENT_ANNOTATIONS (priv->document)))
+		return TRUE;
+	/* formulário preenchido pela metade não entra de carona: esse continua perguntando ao fechar */
+	if (EV_IS_DOCUMENT_FORMS (priv->document) &&
+	    ev_document_forms_document_is_modified (EV_DOCUMENT_FORMS (priv->document)))
+		return FALSE;
+	/* cópia temporária (arquivo remoto ou compactado) não é o arquivo da pessoa */
+	if (priv->local_uri)
+		return FALSE;
+
+	/* a própria gravação não é notícia: sem isto o documento se reabriria sozinho */
+	g_clear_object (&priv->monitor);
+	if (!nv_gravar_grifos (priv->document, priv->uri, &erro)) {
+		priv->grifo_recusado = TRUE;
+		nv_barrinha_recado (priv->barrinha, erro->message);
+	}
+	priv->monitor = ev_file_monitor_new (priv->uri);
+	g_signal_connect_swapped (priv->monitor, "changed", G_CALLBACK (ev_window_file_changed), ev_window);
+	return erro == NULL;
+}
+
+static gboolean
+ev_window_gravar_grifos_cb (gpointer dados)
+{
+	EvWindow *ev_window = dados;
+	EvWindowPrivate *priv = GET_PRIVATE (ev_window);
+
+	priv->grifo_a_gravar = 0;
+	ev_window_gravar_grifos (ev_window);
+	return G_SOURCE_REMOVE;
+}
+
+static void
+ev_window_grifo_mudou (EvWindow *ev_window)
+{
+	EvWindowPrivate *priv = GET_PRIVATE (ev_window);
+
+	priv->grifo_recusado = FALSE;
+	g_clear_handle_id (&priv->grifo_a_gravar, g_source_remove);
+	priv->grifo_a_gravar = g_timeout_add_seconds (20, ev_window_gravar_grifos_cb, ev_window);
+}
+
+static void
+ev_window_ativa_mudou (EvWindow *ev_window)
+{
+	EvWindowPrivate *priv = GET_PRIVATE (ev_window);
+
+	if (!gtk_window_is_active (GTK_WINDOW (ev_window)) && priv->grifo_a_gravar)
+		ev_window_gravar_grifos (ev_window);
 }
 
 static void
@@ -3974,6 +4040,7 @@ ev_window_check_document_modified (EvWindow      *ev_window,
 	if (!document)
 		return FALSE;
 
+	ev_window_gravar_grifos (ev_window);
 	if (EV_IS_DOCUMENT_FORMS (document) &&
 	    ev_document_forms_document_is_modified (EV_DOCUMENT_FORMS (document))) {
 		secondary_text = _("Document contains form fields that have been filled out.");
@@ -6118,6 +6185,8 @@ ev_window_dispose (GObject *object)
 {
 	EvWindow *window = EV_WINDOW (object);
 	EvWindowPrivate *priv = GET_PRIVATE (window);
+	g_clear_handle_id (&priv->grifo_a_gravar, g_source_remove);
+	g_clear_pointer (&priv->barrinha, nv_barrinha_liberar);
 	g_clear_pointer (&priv->citacao, nv_citacao_liberar);
 
 #ifdef ENABLE_DBUS
@@ -6439,6 +6508,8 @@ view_annot_added (EvView       *view,
 {
 	EvWindowPrivate *priv = GET_PRIVATE (window);
 
+	nv_barrinha_vestir (priv->barrinha, annot);
+	ev_window_grifo_mudou (window);
 	ev_sidebar_annotations_annot_added (EV_SIDEBAR_ANNOTATIONS (priv->sidebar_annots),
 					    annot);
 	ev_annotations_toolbar_add_annot_finished (EV_ANNOTATIONS_TOOLBAR (priv->annots_toolbar));
@@ -6459,6 +6530,7 @@ view_annot_changed (EvView       *view,
 {
 	EvWindowPrivate *priv = GET_PRIVATE (window);
 
+	ev_window_grifo_mudou (window);
 	ev_sidebar_annotations_annot_changed (EV_SIDEBAR_ANNOTATIONS (priv->sidebar_annots),
 					      annot);
 }
@@ -6470,6 +6542,7 @@ view_annot_removed (EvView       *view,
 {
 	EvWindowPrivate *priv = GET_PRIVATE (window);
 
+	ev_window_grifo_mudou (window);
 	ev_sidebar_annotations_annot_removed (EV_SIDEBAR_ANNOTATIONS (priv->sidebar_annots));
 }
 
@@ -7653,6 +7726,8 @@ ev_window_init (EvWindow *ev_window)
 	ev_view_set_model (EV_VIEW (priv->view), priv->model);
 
 	priv->citacao = nv_citacao_nova (priv->model, EV_VIEW (priv->view), GTK_OVERLAY (overlay));
+	priv->barrinha = nv_barrinha_nova (priv->model, EV_VIEW (priv->view));
+	g_signal_connect (ev_window, "notify::is-active", G_CALLBACK (ev_window_ativa_mudou), NULL);
 
 	priv->password_view_cancelled = FALSE;
 	priv->password_view = ev_password_view_new (GTK_WINDOW (ev_window));

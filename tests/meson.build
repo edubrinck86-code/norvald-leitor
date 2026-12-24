@@ -1,3 +1,4 @@
 foreach nome : ['guarda', 'uri', 'argumentos', 'trecho', 'trabalho', 'ligacoes']
   test(nome, executable('test-' + nome, 'test-' + nome + '.c', dependencies: nucleo_dep), protocol: 'tap')
 endforeach
+test('gravar', executable('test-gravar', 'test-gravar.c', '../norvald/nv-gravar.c', include_directories: '../norvald', dependencies: [document_dep, gio_dep]), protocol: 'tap')
