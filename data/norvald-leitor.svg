@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Norvald Leitor, 21/12/2026: livro aberto, papel sobre verde-escuro. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="6.86 6.86 114.29 114.29">
   <rect x="8" y="8" width="112" height="112" rx="26" fill="#1c2a23"/>
   <path d="M64 40c-10-8-24-9-36-6v54c12-3 26-2 36 6z" fill="#e2d2ba"/>
   <path d="M64 40c10-8 24-9 36-6v54c-12-3-26-2-36 6z" fill="#efe6d4"/>
